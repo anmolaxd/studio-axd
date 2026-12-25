@@ -63,6 +63,8 @@ def cur(href, page):
 
 def header(page, cfg):
     col = lambda items: "".join(f'<a href="{url(h)}"{cur(h, page)}><b>{n}</b><span>{d}</span></a>' for h, n, d in items)
+    # phone menu: one group open at a time; the current page's group starts open
+    group = lambda title, items: f'<details name="mnav"{" open" if page in [h for h, *_ in items] else ""}><summary>{title}</summary><div class="mnav-sub">' + "".join(f'<a href="{url(h)}"{cur(h, page)}>{n}</a>' for h, n, _ in items) + "</div></details>"
     svc_current = page in [h for h, *_ in ADVICE + SERVICES + INDUSTRIES]
     links = "".join(f'<a href="{url(h)}"{cur(h, page)}>{n}</a>' for h, n, _ in MAIN)
     home = "#top" if page == "index.html" else "/"
@@ -80,17 +82,14 @@ def header(page, cfg):
 </header>
 <div class="mnav" id="mnav">
   <nav aria-label="Menu">
-    <p class="mnav-k">Consulting</p>
-    <div class="mnav-sub">{"".join(f'<a href="{url(h)}"{cur(h, page)}>{n}</a>' for h, n, _ in ADVICE)}</div>
-    <p class="mnav-k">What we build</p>
-    <div class="mnav-sub">{"".join(f'<a href="{url(h)}"{cur(h, page)}>{n}</a>' for h, n, _ in SERVICES)}</div>
-    <p class="mnav-k">Who it is for</p>
-    <div class="mnav-sub">{"".join(f'<a href="{url(h)}"{cur(h, page)}>{n}</a>' for h, n, _ in INDUSTRIES)}</div>
+    {group("Consulting", ADVICE)}
+    {group("What we build", SERVICES)}
+    {group("Who it is for", INDUSTRIES)}
     {links}
   </nav>
   <div class="mnav-foot">
     <a class="btn" href="{WA}" target="_blank" rel="noopener">Message us on WhatsApp <span class="arrow" aria-hidden="true">&rarr;</span></a>
-    <p><a href="tel:+918762553585">+91 87625 53585</a> &middot; <a href="mailto:hello@studioaxd.com">hello@studioaxd.com</a></p>
+    <p><a href="tel:+918762553585">Call us</a><a href="mailto:hello@studioaxd.com">Email us</a></p>
   </div>
 </div>"""
 
