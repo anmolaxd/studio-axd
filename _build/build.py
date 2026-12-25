@@ -41,6 +41,7 @@ INDUSTRIES = [
     ("clinics.html", "Clinics", "Bookings, reminders and patient enquiries"),
     ("gyms.html", "Gyms", "Trials, renewals and the front desk"),
     ("agencies.html", "Agencies", "White-label builds under your brand"),
+    ("/#industries", "Every other industry", "Shops, hotels, factories, offices and more"),
 ]
 MAIN = [("builds.html", "Work", "work"), ("pricing.html", "Pricing", "pricing"), ("about.html", "About", "about")]
 
@@ -73,7 +74,7 @@ def header(page, cfg):
   <div class="nav-in">
   <a href="{home}" aria-label="Studio AXD home">{LOGO}</a>
   <nav aria-label="Main">
-    <div class="dd"><button class="dd-btn{' is-current' if svc_current else ''}" type="button" aria-expanded="false" aria-controls="ddp">Services<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="dd-panel" id="ddp"><div class="dd-in"><div class="dd-col"><p class="dd-k">Consulting</p>{col(ADVICE)}</div><div class="dd-col"><p class="dd-k">What we build</p>{col(SERVICES)}</div><div class="dd-col"><p class="dd-k">Who it is for</p>{col(INDUSTRIES)}</div><a class="dd-card" href="#contact"><span class="dd-k">Not sure what you need?</span><b>Describe the problem. We reply the same day with how we would solve it.</b><span class="go">Start here <span aria-hidden="true">&rarr;</span></span></a></div></div></div>
+    <div class="dd"><button class="dd-btn{' is-current' if svc_current else ''}" type="button" aria-expanded="false" aria-controls="ddp">Services<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="dd-panel" id="ddp"><div class="dd-in"><div class="dd-col"><p class="dd-k">Consulting</p>{col(ADVICE)}</div><div class="dd-col"><p class="dd-k">What we build</p>{col(SERVICES)}</div><div class="dd-col"><p class="dd-k">Industries</p>{col(INDUSTRIES)}</div><a class="dd-card" href="#contact"><span class="dd-k">Not sure what you need?</span><b>Describe the problem. We reply the same day with how we would solve it.</b><span class="go">Start here <span aria-hidden="true">&rarr;</span></span></a></div></div></div>
     {links}
   </nav>
   <a class="btn btn-sm nav-cta" href="{WA}" target="_blank" rel="noopener">WhatsApp us</a>
@@ -84,7 +85,7 @@ def header(page, cfg):
   <nav aria-label="Menu">
     {group("Consulting", ADVICE)}
     {group("What we build", SERVICES)}
-    {group("Who it is for", INDUSTRIES)}
+    {group("Industries", INDUSTRIES)}
     {links}
   </nav>
   <div class="mnav-foot">
@@ -123,7 +124,7 @@ def contact(cfg):
       <textarea id="problem" name="problem" rows="5" maxlength="1500" required placeholder="Example: Parents message us all evening about fees and timings, and we reply the next morning."></textarea></div>
       <div class="row2">
         <label>Your name<input type="text" name="name" autocomplete="name" maxlength="80"></label>
-        <label>Business and city<input type="text" name="biz" autocomplete="organization" maxlength="120" placeholder="Dental clinic, Mysuru"></label>
+        <label>Business and city<input type="text" name="biz" autocomplete="organization" maxlength="120" placeholder="Furniture maker, Bengaluru"></label>
       </div>
       <label class="lbl">WhatsApp number or email<input type="text" name="reply_to" autocomplete="tel" maxlength="120" required placeholder="So we can reply"></label>
       <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -148,7 +149,7 @@ def footer():
       <div class="foot-col"><a href="/" aria-label="Studio AXD home">{LOGO}</a><p style="margin-top:16px;max-width:30ch">IT services, business and technology consulting. Websites, software and automation, built in Mysuru, Karnataka.</p></div>
       {col("Consulting", ADVICE)}
       {col("What we build", SERVICES)}
-      {col("Who it is for", INDUSTRIES)}
+      {col("Industries", INDUSTRIES)}
       {col("Studio", studio)}
     </div>
     <div class="foot-base"><p>&copy; 2026 Studio AXD &middot; Mysuru, Karnataka, India &middot; GSTIN 29IDDPP6207A1ZM</p><p><a href="/privacy">Privacy</a> &nbsp; <a href="/terms">Terms</a></p></div>
