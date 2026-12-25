@@ -24,7 +24,12 @@ def url(f):
 WA = "https://wa.me/918762553585"
 LOGO = '<span class="logo">A<span class="slice" data-t="X">X</span>D<span class="logo-sub">studio</span></span>'
 
-SERVICES = [  # (file, name, line)
+ADVICE = [  # (file, name, line)
+    ("it-consulting.html", "IT consulting", "Strategy, software, cloud and safety"),
+    ("business-consulting.html", "Business consulting", "Sales, operations and growth"),
+    ("digital-transformation.html", "Digital transformation", "From paper to one system, in stages"),
+]
+SERVICES = [
     ("websites.html", "Websites", "Fast, phone-first sites that bring enquiries"),
     ("whatsapp-automation.html", "WhatsApp automation", "Instant replies in English and Kannada"),
     ("lead-automation.html", "Lead capture", "Every enquiry saved and followed up"),
@@ -58,7 +63,7 @@ def cur(href, page):
 
 def header(page, cfg):
     col = lambda items: "".join(f'<a href="{url(h)}"{cur(h, page)}><b>{n}</b><span>{d}</span></a>' for h, n, d in items)
-    svc_current = page in [h for h, *_ in SERVICES + INDUSTRIES]
+    svc_current = page in [h for h, *_ in ADVICE + SERVICES + INDUSTRIES]
     links = "".join(f'<a href="{url(h)}"{cur(h, page)}>{n}</a>' for h, n, _ in MAIN)
     home = "#top" if page == "index.html" else "/"
     return f"""<a class="skip" href="#main">Skip to content</a>
@@ -66,7 +71,7 @@ def header(page, cfg):
   <div class="nav-in">
   <a href="{home}" aria-label="Studio AXD home">{LOGO}</a>
   <nav aria-label="Main">
-    <div class="dd"><button class="dd-btn{' is-current' if svc_current else ''}" type="button" aria-expanded="false" aria-controls="ddp">Services<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="dd-panel" id="ddp"><div class="dd-in"><div class="dd-col"><p class="dd-k">What we build</p>{col(SERVICES)}</div><div class="dd-col"><p class="dd-k">Who it is for</p>{col(INDUSTRIES)}</div><a class="dd-card" href="#contact"><span class="dd-k">Not sure what you need?</span><b>Describe the problem. We reply the same day with how we would solve it.</b><span class="go">Start here <span aria-hidden="true">&rarr;</span></span></a></div></div></div>
+    <div class="dd"><button class="dd-btn{' is-current' if svc_current else ''}" type="button" aria-expanded="false" aria-controls="ddp">Services<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button><div class="dd-panel" id="ddp"><div class="dd-in"><div class="dd-col"><p class="dd-k">Consulting</p>{col(ADVICE)}</div><div class="dd-col"><p class="dd-k">What we build</p>{col(SERVICES)}</div><div class="dd-col"><p class="dd-k">Who it is for</p>{col(INDUSTRIES)}</div><a class="dd-card" href="#contact"><span class="dd-k">Not sure what you need?</span><b>Describe the problem. We reply the same day with how we would solve it.</b><span class="go">Start here <span aria-hidden="true">&rarr;</span></span></a></div></div></div>
     {links}
   </nav>
   <a class="btn btn-sm nav-cta" href="{WA}" target="_blank" rel="noopener">WhatsApp us</a>
@@ -75,6 +80,8 @@ def header(page, cfg):
 </header>
 <div class="mnav" id="mnav">
   <nav aria-label="Menu">
+    <p class="mnav-k">Consulting</p>
+    <div class="mnav-sub">{"".join(f'<a href="{url(h)}"{cur(h, page)}>{n}</a>' for h, n, _ in ADVICE)}</div>
     <p class="mnav-k">What we build</p>
     <div class="mnav-sub">{"".join(f'<a href="{url(h)}"{cur(h, page)}>{n}</a>' for h, n, _ in SERVICES)}</div>
     <p class="mnav-k">Who it is for</p>
@@ -88,13 +95,14 @@ def header(page, cfg):
 </div>"""
 
 
-NEEDS = ["Website", "WhatsApp automation", "Custom software", "AI assistant", "Not sure yet"]
+NEEDS = ["Consulting", "Website", "WhatsApp automation", "Custom software", "AI assistant", "Not sure yet"]
 
 
 def contact(cfg):
     need = cfg.get("need", "")
     picks = "".join(
         f'<label><input type="radio" name="need" value="{n}"{" checked" if n == need else ""}><span>{n}</span></label>' for n in NEEDS)
+    ask = cfg.get("ask", "What should it do for your business?")
     title = cfg.get("contact_title", 'Start with a 15-minute <span class="serif hl">demo.</span>')
     lede = cfg.get("contact_lede", "Tell us the problem in your own words. We reply the same day with how we would solve it, then show you a working demo on your own phone. The demo is free; every build is quoted in writing first.")
     return f"""<section class="sec deep contact" id="contact" aria-labelledby="contact-h">
@@ -112,7 +120,7 @@ def contact(cfg):
     </div>
     <form class="form" id="projectForm" action="/api/enquiry" method="post">
       <fieldset><legend>What do you need?</legend><div class="picks">{picks}</div></fieldset>
-      <div><label class="lbl" for="problem">What should it do for your business?</label>
+      <div><label class="lbl" for="problem">{ask}</label>
       <textarea id="problem" name="problem" rows="5" maxlength="1500" required placeholder="Example: Parents message us all evening about fees and timings, and we reply the next morning."></textarea></div>
       <div class="row2">
         <label>Your name<input type="text" name="name" autocomplete="name" maxlength="80"></label>
@@ -138,7 +146,8 @@ def footer():
     return f"""<footer class="footer">
   <div class="wrap">
     <div class="foot-grid">
-      <div class="foot-col"><a href="/" aria-label="Studio AXD home">{LOGO}</a><p style="margin-top:16px;max-width:30ch">Websites, automation and custom software, built in Mysuru, Karnataka.</p></div>
+      <div class="foot-col"><a href="/" aria-label="Studio AXD home">{LOGO}</a><p style="margin-top:16px;max-width:30ch">IT services, business and technology consulting. Websites, software and automation, built in Mysuru, Karnataka.</p></div>
+      {col("Consulting", ADVICE)}
       {col("What we build", SERVICES)}
       {col("Who it is for", INDUSTRIES)}
       {col("Studio", studio)}
@@ -147,6 +156,17 @@ def footer():
   </div>
 </footer>
 <div class="mbar" aria-label="Contact"><a class="btn" href="{WA}" target="_blank" rel="noopener">WhatsApp us</a><a class="btn btn-ink" href="tel:+918762553585">Call</a></div>"""
+
+
+def crumbs_ld(name, body):
+    """Google breadcrumb data, read from the breadcrumb visitors see on the page"""
+    m = re.search(r'class="crumbs">.*?</span>([^<]+)</p>', body)
+    if not m:
+        return ""
+    items = [("Home", "https://studioaxd.com/"), (m.group(1), "https://studioaxd.com" + url(name))]
+    ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(items, 1)]}
+    return '<script type="application/ld+json">' + json.dumps(ld) + "</script>"
 
 
 def tidy(html):
@@ -172,6 +192,7 @@ def build(page_file):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {head}
+{crumbs_ld(name, body)}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;800&family=Geist+Mono:wght@500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
@@ -192,6 +213,8 @@ def build(page_file):
 </body>
 </html>
 """
+    if not cfg.get("contact", True):  # no form on this page: send Contact links to the homepage form
+        out = out.replace('href="#contact"', 'href="/#contact"')
     (OUT / name).write_text(tidy(out), encoding="utf-8", newline="\n")
     return name
 
