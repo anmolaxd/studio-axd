@@ -134,7 +134,7 @@
     clinic: {
       name: 'Demo Dental Clinic', av: 'DC', status: 'Closed · assistant on',
       found: [['Evening messages wait until morning', 'By then some patients have booked elsewhere.'], ['Bookings live in two places', 'A diary at the desk and one phone.'], ['Missed visits are not counted', 'Nobody can say how many, or why.']],
-      plan: [['First', 'One number, one booking list', 'Everyone works from the same calendar.'], ['Next', 'One person owns call-backs', 'Medical questions always go to staff.'], ['Then', 'Replies and booking after hours', 'In English and Kannada, with a reminder the day before.', 1], ['After', 'Check it every week', 'Reply time, bookings and missed visits.']],
+      plan: [['First', 'One number, one booking list', 'Everyone works from the same calendar.'], ['Next', 'One person owns call-backs', 'Medical questions always go to staff.'], ['Then', 'Replies and booking after hours', 'In English, Hindi and Kannada, with a reminder the day before.', 1], ['After', 'Check it every week', 'Reply time, bookings and missed visits.']],
       chat: [['in', 'Namaskara, teeth cleaning ge appointment beku. Saturday sigutha?', '10:42 pm'], ['out', 'Namaskara! Saturday 11:00 am or 4:30 pm free ide. Yavudu beku?', '10:42 pm'], ['in', '4:30 please', '10:43 pm'], ['out', 'Done. Saturday 4:30 pm booked. Friday evening reminder kalisthivi.', '10:43 pm']],
     },
     coaching: {

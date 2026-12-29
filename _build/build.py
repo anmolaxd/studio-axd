@@ -31,7 +31,7 @@ ADVICE = [  # (file, name, line)
 ]
 SERVICES = [
     ("websites.html", "Websites", "Fast, phone-first sites that bring enquiries"),
-    ("whatsapp-automation.html", "WhatsApp automation", "Instant replies in English and Kannada"),
+    ("whatsapp-automation.html", "WhatsApp automation", "Instant replies in English, Hindi and Kannada"),
     ("lead-automation.html", "Lead capture", "Every enquiry saved and followed up"),
     ("ai-assistants.html", "AI assistants", "Documents, data and drafts, under your rules"),
     ("custom-software.html", "Custom software", "Portals, ERPs, payments and dashboards"),
@@ -115,7 +115,7 @@ def contact(cfg):
         <a href="{WA}" target="_blank" rel="noopener"><span>WhatsApp</span>+91 87625 53585</a>
         <a href="tel:+918762553585"><span>Call</span>+91 87625 53585</a>
         <a href="mailto:hello@studioaxd.com"><span>Email</span>hello@studioaxd.com</a>
-        <p><span>Studio</span>Mysuru, Karnataka. Meetings across Mysuru; online across India.</p>
+        <p><span>Where we work</span>Online, for businesses anywhere in India or abroad. Based in Mysuru, India.</p>
       </div>
     </div>
     <form class="form" id="projectForm" action="/api/enquiry" method="post">
@@ -124,7 +124,7 @@ def contact(cfg):
       <textarea id="problem" name="problem" rows="5" maxlength="1500" required placeholder="Example: Parents message us all evening about fees and timings, and we reply the next morning."></textarea></div>
       <div class="row2">
         <label>Your name<input type="text" name="name" autocomplete="name" maxlength="80"></label>
-        <label>Business and city<input type="text" name="biz" autocomplete="organization" maxlength="120" placeholder="Furniture maker, Bengaluru"></label>
+        <label>Business and location<input type="text" name="biz" autocomplete="organization" maxlength="120" placeholder="Furniture maker, Bengaluru"></label>
       </div>
       <label class="lbl">WhatsApp number or email<input type="text" name="reply_to" autocomplete="tel" maxlength="120" required placeholder="So we can reply"></label>
       <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -146,13 +146,13 @@ def footer():
     return f"""<footer class="footer">
   <div class="wrap">
     <div class="foot-grid">
-      <div class="foot-col"><a href="/" aria-label="Studio AXD home">{LOGO}</a><p style="margin-top:16px;max-width:30ch">IT services, business and technology consulting. Websites, software and automation, built in Mysuru, Karnataka.</p></div>
+      <div class="foot-col"><a href="/" aria-label="Studio AXD home">{LOGO}</a><p style="margin-top:16px;max-width:30ch">IT services, business and technology consulting. Websites, software and automation for businesses in India and worldwide.</p></div>
       {col("Consulting", ADVICE)}
       {col("What we build", SERVICES)}
       {col("Industries", INDUSTRIES)}
       {col("Studio", studio)}
     </div>
-    <div class="foot-base"><p>&copy; 2026 Studio AXD &middot; Mysuru, Karnataka, India &middot; GSTIN 29IDDPP6207A1ZM</p><p><a href="/privacy">Privacy</a> &nbsp; <a href="/terms">Terms</a></p></div>
+    <div class="foot-base"><p>&copy; 2026 Studio AXD &middot; India &middot; GSTIN 29IDDPP6207A1ZM</p><p><a href="/privacy">Privacy</a> &nbsp; <a href="/terms">Terms</a></p></div>
   </div>
 </footer>
 <div class="mbar" aria-label="Contact"><a class="btn" href="{WA}" target="_blank" rel="noopener">WhatsApp us</a><a class="btn btn-ink" href="tel:+918762553585">Call</a></div>"""
