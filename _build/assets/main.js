@@ -64,9 +64,8 @@
       e.preventDefault();
       const f = form.elements;
       const problem = f.problem.value.trim();
-      if (!problem) { say(err, 'Please write a line or two about what you need.'); f.problem.focus(); return; }
       const need = (form.querySelector('input[name="need"]:checked') || {}).value;
-      const msg = 'Hi Studio AXD,' + (need ? '\nI need: ' + need : '') + '\n\n' + problem
+      const msg = 'Hi Studio AXD,' + (need ? '\nI need: ' + need : '') + (problem ? '\n\n' + problem : '')
         + (f.name.value.trim() ? '\n\nName: ' + f.name.value.trim() : '')
         + (f.biz.value.trim() ? '\nBusiness: ' + f.biz.value.trim() : '');
       const openWa = () => {
@@ -185,6 +184,18 @@
   const tabs = [...board.querySelectorAll('.board-tabs button')];
   let timers = [], current = 'clinic', started = false;
 
+  // hold the panel at the height of its tallest example, so nothing below it moves while the steps play in
+  const grid = board.querySelector('.board-grid');
+  let heldAt = 0;
+  function holdHeight() {
+    if (heldAt === innerWidth) return;
+    heldAt = innerWidth;
+    grid.style.minHeight = '';
+    const h = Math.max(...Object.keys(S).map((k) => { render(k, false); return grid.offsetHeight; }));
+    grid.style.minHeight = Math.ceil(h) + 'px';
+  }
+  addEventListener('resize', () => { if (heldAt && heldAt !== innerWidth) { grid.style.minHeight = ''; heldAt = 0; } });
+
   function render(key, animate) {
     timers.forEach(clearTimeout); timers = [];
     const s = S[key];
@@ -229,6 +240,7 @@
   const select = (key, animate) => {
     current = key;
     tabs.forEach((t) => { const on = t.dataset.k === key; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
+    if (!phone.matches) holdHeight();
     render(key, animate && motion && !phone.matches);
   };
   tabs.forEach((t, i) => {

@@ -62,7 +62,8 @@ button { font: inherit; color: inherit; }
 .h2 { font-size: clamp(34px, 4.6vw, 72px); line-height: 1; letter-spacing: -.045em; font-weight: 600; max-width: 16ch; }
 .h3 { font-size: clamp(24px, 2.4vw, 34px); line-height: 1.1; letter-spacing: -.03em; font-weight: 600; }
 .serif { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.02em; }
-.hl { color: var(--accent); }
+.hl { color: var(--accent-ink); } /* bright orange is under 3:1 on the pale sea, so words use the darker one */
+.deep .hl { color: var(--accent); }
 .lede { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; color: var(--ink-2); max-width: 56ch; }
 .deep .lede, .deep p { color: var(--on-deep-2); }
 .deep .h2, .deep .h3 { color: var(--on-deep); }
@@ -79,6 +80,7 @@ button { font: inherit; color: inherit; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 22px; border: 0; border-radius: var(--r); background: var(--accent); color: var(--ink); font: 600 16px/1 var(--sans); letter-spacing: -.01em; cursor: pointer; transition: background .25s var(--ease), color .25s var(--ease), transform .25s var(--ease); }
 .btn:hover { background: var(--ink); color: var(--bg); }
 .deep .btn:hover, .btn.on-deep:hover { background: var(--on-deep); color: var(--ink); }
+.deep .form .btn:hover { background: #ec4416; color: var(--ink); } /* the form card is pale, so the pale hover would vanish */
 .btn-ink { background: var(--ink); color: var(--bg); }
 .btn-ink:hover { background: var(--accent); color: var(--ink); }
 .btn-ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
@@ -171,7 +173,7 @@ button { font: inherit; color: inherit; }
 
 /* HERO */
 .hero { position: relative; padding: clamp(120px, 15vw, 176px) 0 0; overflow: hidden; }
-.hero { --muted: #284650; }
+.hero { --muted: #284650; --accent-ink: #a62e08; }
 .hero::before { content: ""; position: absolute; inset: 0 0 auto; height: 82%; z-index: -1; background: var(--sea-mix); }
 .hero::after { content: ""; position: absolute; left: 0; right: 0; top: 70%; height: 12%; z-index: -1; background: linear-gradient(transparent, var(--bg)); }
 .hero-top { display: grid; grid-template-columns: minmax(0, 1fr); }
@@ -276,6 +278,7 @@ button { font: inherit; color: inherit; }
 .frame { position: relative; background: var(--sea-deep); padding: clamp(18px, 3vw, 40px); clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 0 100%); }
 .frame-cap { margin-top: 10px; font: 11px/1.5 var(--mono); color: var(--muted); letter-spacing: .04em; }
 .screen { background: #fff; color: var(--ink); border-radius: 8px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,.35); font-size: 14px; }
+.shot { position: relative; display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 30px 60px rgba(0,0,0,.35); }
 .screen-bar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: var(--paper); border-bottom: 1px solid var(--line); font: 12px var(--mono); color: var(--muted); }
 .screen-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line-2); }
 .screen-bar span { margin-left: 6px; }
@@ -457,6 +460,7 @@ a.blk:hover h3 { color: var(--accent-ink); }
 .form-send { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
 .form-send .alt { all: unset; cursor: pointer; font-weight: 600; font-size: 15px; border-bottom: 1.5px solid var(--accent); padding-bottom: 2px; }
 .form-send .alt:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 3px; }
+.opt-l { font-weight: 400; font-size: 14px; color: var(--muted); }
 .form .note { margin-top: -4px; }
 .form-err { color: var(--accent-ink); font-size: 14px; font-weight: 500; }
 .form > label.lbl { display: grid; gap: 8px; }
@@ -652,7 +656,6 @@ a.blk:hover h3 { color: var(--accent-ink); }
   .crumbs a { display: inline-block; padding: 14px 0; margin: -14px 0; }
 
   /* opening */
-  .wide-only { display: none; }
   .hero { padding-top: 104px; }
   .hero .idx { font-family: var(--sans); font-size: 13px; letter-spacing: .01em; text-transform: none; gap: 8px; }
   .hero-sub { gap: 22px; margin-top: 20px; }
@@ -701,7 +704,7 @@ a.blk:hover h3 { color: var(--accent-ink); }
   /* homepage work: the first project in full, the others as short cards */
   .feature + .feature { margin-top: 32px; }
   #work .feature + .feature { padding-top: 28px; border-top: 1px solid var(--line-2); }
-  #work .feature + .feature :is(.feature-media, .pslist div:not(:nth-child(2)), .pslist dt) { display: none; }
+  #work .feature + .feature :is(.pslist div:not(:nth-child(2)), .pslist dt) { display: none; }
   #work .feature + .feature .h3 { font-size: 23px; margin-bottom: 8px; }
   #work .feature + .feature .cta-row { margin-top: 8px; }
   .work-more { margin-top: 32px; }
@@ -718,10 +721,6 @@ a.blk:hover h3 { color: var(--accent-ink); }
   .ind .more .arrow { font-size: 20px; }
 
   .approach { gap: 24px; }
-  .approach .principles p { display: none; } /* homepage only: the full text is on How we work and About */
-  .approach .principles h3 { font-size: 17px; margin: 0; }
-  .approach .principles > div { padding: 12px 0; align-items: center; }
-  .approach .principles span { padding: 0; }
   .principles > div { grid-template-columns: 30px 1fr; gap: 8px; padding: 16px 0; }
   .price { padding: 16px 0; gap: 4px; }
   .steps > div, .blocks > * { padding-top: 18px; padding-bottom: 18px; }
@@ -746,6 +745,7 @@ a.blk:hover h3 { color: var(--accent-ink); }
 /* the sphere at phone size, beside the first line of the headline (there is no room for it under 360px) */
 @media (min-width: 360px) and (max-width: 760px) {
   .orb-wrap { display: block; position: absolute; z-index: 0; pointer-events: none; aspect-ratio: 1; width: 240px; right: calc(var(--g) + 6px); top: 34px; transform: scale(.32); transform-origin: 100% 0; }
+  .motion .orb-wrap { animation: none; } /* the entrance would start at full size, behind the headline */
 }
 
 #industries .lede a { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }

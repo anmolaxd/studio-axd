@@ -18,7 +18,7 @@ export async function onRequestPost({ request, env }) {
 
   const f = {};
   for (const [k, max] of Object.entries(LIMITS)) f[k] = String(form.get(k) || '').trim().slice(0, max);
-  if (!f.problem || !f.reply_to) return reply(false, 400);
+  if (!f.reply_to) return reply(false, 400);
 
   const text = [
     'New website enquiry (studioaxd.com)',
@@ -26,7 +26,7 @@ export async function onRequestPost({ request, env }) {
     'Reply to: ' + f.reply_to,
     f.name && 'Name: ' + f.name,
     f.biz && 'Business: ' + f.biz,
-  ].filter(Boolean).join('\n') + '\n\n' + f.problem;
+  ].filter(Boolean).join('\n') + '\n\n' + (f.problem || '(No description given)');
 
   const tg = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
     method: 'POST',

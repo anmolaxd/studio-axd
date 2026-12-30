@@ -5,7 +5,7 @@
       <p class="crumbs"><a href="/">Home</a><span aria-hidden="true">/</span>WhatsApp automation</p>
       <h1 class="h1" id="ph">WhatsApp automation that answers <span class="serif hl">in seconds.</span></h1>
       <p class="lede">Customers message you at night, on holidays and while you are with another customer. The assistant replies at once, and your team follows up on the serious ones.</p>
-      <div class="cta-row"><a class="btn" href="https://wa.me/918762553585" target="_blank" rel="noopener">Try the live demo <span class="arrow" aria-hidden="true">&rarr;</span></a><a class="btn btn-ghost" href="#contact">Describe your project</a></div>
+      <div class="cta-row"><a class="btn" href="https://wa.me/918762553585" target="_blank" rel="noopener">Ask for a live demo <span class="arrow" aria-hidden="true">&rarr;</span></a><a class="btn btn-ghost" href="#contact">Describe your project</a></div>
     </div>
     <aside class="glance" aria-label="At a glance"><dl><div><dt>Languages</dt><dd>English, Hindi and Kannada, proofread with you before launch</dd></div><div><dt>Live in</dt><dd>Usually 2 to 3 weeks, including Meta's approval of your number</dd></div><div><dt>Price</dt><dd>₹18,000 to ₹30,000 setup, ₹1,000 to ₹4,000 a month, before GST</dd></div></dl></aside>
   </div>
@@ -26,16 +26,51 @@
     <div class="lede"><ul class="ticks"><li>Clinics and dental practices</li><li>Coaching centres and colleges running admission campaigns</li><li>Salons, gyms and studios</li><li>Homestays and restaurants</li><li>Any business whose ads say "Call now" and miss calls after hours</li></ul></div>
   </div>
 </section>
+<!-- UNDER THE HOOD: the workflow behind the demo, drawn as it really runs -->
+<section class="sec deep" aria-labelledby="gr-h">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="idx">Under the hood</p><h2 class="h2" id="gr-h">Built on systems you can see.</h2></div>
+      <p class="lede">Every automation is a visible workflow, watched by error alerts and handed over with notes. If a step fails, we hear about it before your customers do. Nothing is a black box.</p>
+    </div>
+    <div class="graph" id="graph" tabindex="0" role="group" aria-label="Workflow diagram">
+      <svg viewBox="0 0 1100 300" class="graph-svg" role="img" aria-label="Workflow: a WhatsApp message comes in, is checked, the AI reads it, a reply is sent and the lead is saved to a list. Any failure sends an error alert.">
+        <path class="g-path" pathLength="1" style="--d:.25" d="M150 110 H330"/>
+        <path class="g-path" pathLength="1" style="--d:.65" d="M450 110 H630"/>
+        <path class="g-path" pathLength="1" style="--d:1.05" d="M750 110 H930"/>
+        <path class="g-path" pathLength="1" style="--d:1.35" d="M690 150 V215 H930"/>
+        <path class="g-path g-dash" d="M390 150 V250 H570"/>
+        <circle class="g-flow" r="5"><animateMotion dur="3.2s" repeatCount="indefinite" path="M150 110 H330 M450 110 H630 M750 110 H930"/></circle>
+        <g class="g-node" style="--d:0" transform="translate(30 70)"><rect width="120" height="80" rx="8"/><text x="60" y="36">WhatsApp</text><text x="60" y="56" class="t2">message in</text></g>
+        <g class="g-node" style="--d:.45" transform="translate(330 70)"><rect width="120" height="80" rx="8"/><text x="60" y="36">Text only?</text><text x="60" y="56" class="t2">skip receipts</text></g>
+        <g class="g-node g-ai" style="--d:.85" transform="translate(630 70)"><rect width="120" height="80" rx="8"/><text x="60" y="36">AI reads</text><text x="60" y="56" class="t2">Gemini or Claude</text></g>
+        <g class="g-node" style="--d:1.25" transform="translate(930 70)"><rect width="140" height="80" rx="8"/><text x="70" y="36">Send reply</text><text x="70" y="56" class="t2">same language</text></g>
+        <g class="g-node" style="--d:1.55" transform="translate(930 180)"><rect width="140" height="70" rx="8"/><text x="70" y="40">Lead list</text></g>
+        <g class="g-node g-alert" style="--d:1.7" transform="translate(570 215)"><rect width="140" height="70" rx="8"/><text x="70" y="40">Error alert</text></g>
+      </svg>
+    </div>
+    <ol class="graph-list">
+      <li><b>WhatsApp</b><span>Message comes in</span></li>
+      <li><b>Text only?</b><span>Skips read receipts</span></li>
+      <li class="l-ai"><b>AI reads it</b><span>Gemini or Claude</span></li>
+      <li><b>Send reply</b><span>In the same language</span></li>
+      <li><b>Lead list</b><span>Saved for your team</span></li>
+      <li class="l-alert"><b>Error alert</b><span>Sent to us if any step fails</span></li>
+    </ol>
+    <p class="graph-legend"><span>Each step of the workflow</span><span class="l-ai">Where the AI works</span><span class="l-alert">Error alert if anything fails</span></p>
+  </div>
+</section>
+
 <section class="sec tint" aria-labelledby="dm">
   <div class="wrap split">
     <div><p class="idx">See it work</p><h2 class="h2" id="dm">One enquiry, start to finish.</h2></div>
-    <div class="lede prose"><p>The homepage shows an example enquiry for a clinic, a coaching centre, a gym and a salon: what the customer sees, what the system does each second, and what you find in your list in the morning.</p><p><a class="more" href="/#board">Open the example <span class="arrow" aria-hidden="true">&rarr;</span></a></p></div>
+    <div class="lede prose"><p>The homepage shows an example enquiry for a clinic, a coaching centre, a gym and a salon: what we found, what we recommended and what we built.</p><p><a class="more" href="/#board">Open the example <span class="arrow" aria-hidden="true">&rarr;</span></a></p></div>
   </div>
 </section>
 <section class="sec deep" aria-labelledby="hw">
   <div class="wrap">
     <div class="head"><div><p class="idx">How it works</p><h2 class="h2" id="hw">You see it working before it goes live.</h2></div><p class="lede">No fixed packages. Every client pays a one-time setup fee and a monthly fee, sized to the business. 50% to start, 50% at go-live. <a class="more" href="/pricing">See prices <span class="arrow" aria-hidden="true">&rarr;</span></a></p></div>
-    <div class="steps"><div class="rv"><span>01</span><h3>Live demo</h3><p>Message our demo number and see the menu and replies yourself.</p></div><div class="rv"><span>02</span><h3>Your details</h3><p>We load your services, timings and rules. You check every answer.</p></div><div class="rv"><span>03</span><h3>Connect your number</h3><p>We connect your WhatsApp Business number to the assistant.</p></div><div class="rv"><span>04</span><h3>Care</h3><p>Monitoring, error alerts and text changes on a monthly plan.</p></div></div>
+    <div class="steps"><div class="rv"><span>01</span><h3>Live demo</h3><p>In a 15-minute demo we show you the assistant working: the menu, the replies and the lead list.</p></div><div class="rv"><span>02</span><h3>Your details</h3><p>We load your services, timings and rules. You check every answer.</p></div><div class="rv"><span>03</span><h3>Connect your number</h3><p>We connect your WhatsApp Business number to the assistant.</p></div><div class="rv"><span>04</span><h3>Care</h3><p>Monitoring, error alerts and text changes on a monthly plan.</p></div></div>
   </div>
 </section>
 <section class="sec" aria-labelledby="fq">

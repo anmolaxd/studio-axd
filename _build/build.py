@@ -43,7 +43,7 @@ INDUSTRIES = [
     ("agencies.html", "Agencies", "White-label builds under your brand"),
     ("/#industries", "Every other industry", "Shops, hotels, factories, offices and more"),
 ]
-MAIN = [("builds.html", "Work", "work"), ("pricing.html", "Pricing", "pricing"), ("about.html", "About", "about")]
+MAIN = [("builds.html", "Work", "work"), ("pricing.html", "Pricing", "pricing"), ("about.html", "About", "about"), ("#contact", "Contact", "contact")]
 
 GA = """<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WKDD9727"></script>
 <script>
@@ -120,13 +120,13 @@ def contact(cfg):
     </div>
     <form class="form" id="projectForm" action="/api/enquiry" method="post">
       <fieldset><legend>What do you need?</legend><div class="picks">{picks}</div></fieldset>
-      <div><label class="lbl" for="problem">{ask}</label>
-      <textarea id="problem" name="problem" rows="5" maxlength="1500" required placeholder="Example: Parents message us all evening about fees and timings, and we reply the next morning."></textarea></div>
       <div class="row2">
         <label>Your name<input type="text" name="name" autocomplete="name" maxlength="80"></label>
-        <label>Business and location<input type="text" name="biz" autocomplete="organization" maxlength="120" placeholder="Furniture maker, Bengaluru"></label>
+        <label>WhatsApp number or email<input type="text" name="reply_to" maxlength="120" required placeholder="So we can reply"></label>
       </div>
-      <label class="lbl">WhatsApp number or email<input type="text" name="reply_to" autocomplete="tel" maxlength="120" required placeholder="So we can reply"></label>
+      <div><label class="lbl" for="problem">{ask} <span class="opt-l">Optional</span></label>
+      <textarea id="problem" name="problem" rows="4" maxlength="1500" placeholder="Example: Parents message us all evening about fees and timings, and we reply the next morning."></textarea></div>
+      <label class="lbl"><span>Business and location <span class="opt-l">Optional</span></span><input type="text" name="biz" autocomplete="organization" maxlength="120" placeholder="Furniture maker, Bengaluru"></label>
       <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <p class="form-err" role="alert" hidden></p>
       <p class="form-ok" role="status" hidden></p>
@@ -134,7 +134,7 @@ def contact(cfg):
         <button class="btn" type="submit" value="send">Send enquiry <span class="arrow" aria-hidden="true">&rarr;</span></button>
         <button class="alt" type="submit" value="wa" formnovalidate>or message us on WhatsApp</button>
       </div>
-      <p class="note">Your message comes straight to our team and is used only to reply to you. See our <a href="/privacy">privacy policy</a>.</p>
+      <p class="note">Your message comes straight to Anmol, the founder, and is used only to reply to you. See our <a href="/privacy">privacy policy</a>.</p>
     </form>
   </div>
 </section>"""
