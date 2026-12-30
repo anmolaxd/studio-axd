@@ -22,7 +22,7 @@ def url(f):
     return "/" if f == "index.html" else "/" + f[:-5] if f.endswith(".html") else f
 
 WA = "https://wa.me/918762553585"
-LOGO = '<span class="logo">A<span class="slice" data-t="X">X</span>D<span class="logo-sub">studio</span></span>'
+LOGO = '<span class="logo"><span class="logo-sub">Studio</span>A<span class="slice" data-t="X">X</span>D</span>'
 
 ADVICE = [  # (file, name, line)
     ("it-consulting.html", "IT consulting", "Strategy, software, cloud and safety"),

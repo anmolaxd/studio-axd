@@ -100,15 +100,20 @@ button { font: inherit; color: inherit; }
 .slice::before, .slice::after { content: attr(data-t); position: absolute; inset: 0; color: var(--x, var(--accent)); }
 .slice::before { clip-path: polygon(0 0, 100% 0, 0 100%); transform: translate(-.025em, -.025em); }
 .slice::after { clip-path: polygon(100% 0, 100% 100%, 0 100%); transform: translate(.025em, .025em); }
-.logo-sub { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: 0; font-size: .52em; margin-left: .3em; align-self: flex-end; margin-bottom: .04em; color: var(--muted); }
+.logo-sub { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: 0; font-size: .92em; margin-right: .22em; color: inherit; } /* the name reads Studio AXD, never AXD Studio */
+.client-logo { width: auto; height: 104px; }
+.clients { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 48px; margin-top: 24px; }
+.clients a { display: flex; align-items: center; gap: 22px; }
+.clients b { display: block; font-size: 20px; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
+.clients a:hover b { color: var(--accent-ink); }
+.clients span span { display: block; margin-top: 4px; font-size: 15px; color: var(--ink-2); }
+@media (max-width: 760px) { .clients { grid-template-columns: minmax(0, 1fr); } .clients .client-logo { height: 84px; } .clients a { gap: 16px; } .clients b { font-size: 17px; } }
 .deep .logo { color: var(--on-deep); }
-.deep .logo-sub { color: var(--on-deep-2); }
 
 /* NAV */
 .nav { position: fixed; inset: 0 0 auto; z-index: 40; transition: background .3s var(--ease), box-shadow .3s var(--ease), transform .4s var(--ease); }
 .nav-in { position: relative; display: flex; align-items: center; gap: 32px; height: 72px; max-width: var(--max); margin: 0 auto; padding: 0 var(--g); }
 .nav.scrolled { background: rgba(243, 251, 252, .88); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); box-shadow: 0 1px 0 var(--line); }
-.nav .logo-sub { display: none; }
 .nav nav { display: flex; align-items: center; gap: 30px; margin-left: auto; font-size: 15px; font-weight: 500; color: var(--ink-2); }
 .nav nav > a, .dd-btn { position: relative; padding: 10px 0; }
 .nav nav > a::after, .dd-btn::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 1.5px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
@@ -177,7 +182,7 @@ button { font: inherit; color: inherit; }
 .hero::before { content: ""; position: absolute; inset: 0 0 auto; height: 82%; z-index: -1; background: var(--sea-mix); }
 .hero::after { content: ""; position: absolute; left: 0; right: 0; top: 70%; height: 12%; z-index: -1; background: linear-gradient(transparent, var(--bg)); }
 .hero-top { display: grid; grid-template-columns: minmax(0, 1fr); }
-.hero .h1 { max-width: 11ch; }
+.hero .h1 { max-width: 13ch; font-size: clamp(42px, 6vw, 96px); }
 .hero-top, .hero-sub { position: relative; z-index: 2; }
 .hero-sub { display: grid; gap: 28px; margin-top: clamp(24px, 3vw, 40px); max-width: 640px; }
 .hero-sub .lede { max-width: 52ch; }
@@ -367,6 +372,9 @@ a.ind:hover .h3 { color: var(--accent); }
 .price .amt { font-size: clamp(30px, 3vw, 44px); font-weight: 600; letter-spacing: -.04em; line-height: 1.05; font-variant-numeric: tabular-nums; }
 .price .per { font-size: 15px; }
 .deep .price .amt { color: var(--on-deep); }
+.deep .price .per { color: var(--on-deep); }
+.deep .prices { border-color: var(--on-deep-2); }
+.deep .price, .deep .price + .price { border-color: var(--line-d); }
 .pcards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .pcard { display: flex; flex-direction: column; gap: 14px; padding: clamp(22px, 2.6vw, 34px); background: #fff; border: 1px solid var(--line); }
 .pcard.dark { background: var(--sea-deep); color: var(--on-deep); border-color: var(--deep); clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%); }
@@ -474,7 +482,6 @@ a.blk:hover h3 { color: var(--accent-ink); }
 .footer { background: #0a3442; color: var(--on-deep-2); border-top: 1px solid var(--line-d); padding: 56px 0 32px; font-size: 15px; }
 .foot-grid { display: grid; grid-template-columns: 1.3fr repeat(4, minmax(0, 1fr)); gap: 32px; }
 .footer .logo { color: var(--on-deep); font-size: 30px; }
-.footer .logo-sub { color: var(--on-deep-2); }
 .foot-col h2 { font: 500 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--on-deep-2); margin-bottom: 10px; }
 .foot-col a { display: block; padding: 6px 0; color: var(--on-deep); }
 .foot-col a:hover { color: var(--accent); }
@@ -744,8 +751,7 @@ a.blk:hover h3 { color: var(--accent-ink); }
 }
 /* the sphere at phone size, beside the first line of the headline (there is no room for it under 360px) */
 @media (min-width: 360px) and (max-width: 760px) {
-  .orb-wrap { display: block; position: absolute; z-index: 0; pointer-events: none; aspect-ratio: 1; width: 240px; right: calc(var(--g) + 6px); top: 34px; transform: scale(.32); transform-origin: 100% 0; }
-  .motion .orb-wrap { animation: none; } /* the entrance would start at full size, behind the headline */
+  .orb-wrap { display: none; } /* decoration only; on phones it ran into the headline */
 }
 
 #industries .lede a { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
